@@ -201,6 +201,7 @@ button.danger { color: var(--danger); border-color: #e7b9b3; }
   height: 16px;       /* altura fija: la segunda línea ocupa su sitio aunque esté vacía */
   font-size: 12.5px;
   line-height: 16px;
+  padding-left: 26px; /* empieza donde el nombre: icono (20px) + hueco (6px) */
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
