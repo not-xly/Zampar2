@@ -4,7 +4,7 @@
   --line: #e6e1da;
   --text: #222;
   --muted: #6b655e;
-  --done: #2e8b57;
+  --done: #9a9a9a;   /* gris medio: círculo lleno = ya he estado */
   --tipo: #2d6a8a;
   --danger: #c0392b;
 }
@@ -175,17 +175,6 @@ button.danger { color: var(--danger); border-color: #e7b9b3; }
   position: relative;
 }
 .check.done { background: var(--done); border-color: var(--done); }
-.check.done::after {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 2px;
-  width: 4px;
-  height: 8px;
-  border: solid #fff;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
 
 .name, .ubic, .notes {
   overflow: hidden;
