@@ -1,5 +1,5 @@
 // Cambia la versión del caché cuando modifiques los archivos de la app.
-const CACHE = "zampar2-v3";
+const CACHE = "zampar2-v4";
 const ASSETS = [
   "./", "index.html", "styles.css", "app.js", "manifest.json",
   "icon-180.png", "icon-192.png", "icon-512.png",

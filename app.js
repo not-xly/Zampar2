@@ -530,8 +530,34 @@ document.getElementById("importFile").addEventListener("change", async (e) => {
   }
 });
 
-if ("serviceWorker" in navigator) {
+// La app de la pantalla de inicio no se recarga al volver a ella: al abrirla y al
+// recuperar el foco se compara la app publicada con la cargada y, si cambió, se
+// recarga (salvo con la ficha abierta o arrastrando una fila, para no perder nada).
+const APP_FILES = ["./", "./app.js", "./styles.css"];
+let loadedVersion = null;
+
+async function publishedVersion() {
+  const texts = await Promise.all(APP_FILES.map((f) =>
+    fetch(f, { cache: "no-store" }).then((r) => (r.ok ? r.text() : Promise.reject()))));
+  return texts.join("\n");
+}
+
+async function checkForUpdate() {
+  try {
+    const version = await publishedVersion();
+    if (loadedVersion === null) loadedVersion = version;
+    else if (version !== loadedVersion && !ficha.open && !stopActiveDrag) location.reload();
+  } catch {
+    // sin conexión: seguimos con la versión cargada
+  }
+}
+
+if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js");
+  checkForUpdate();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkForUpdate();
+  });
 }
 
 render();
